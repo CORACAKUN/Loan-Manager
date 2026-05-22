@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero">
+            <h1><i class="fas fa-wallet"></i> Loan Management</h1>
+            <p>Track personal loans, payment schedules, paid versus unpaid installments, and total outgoing payments. All data stays in your browser with localStorage, and you can export or import JSON at any time.</p>
+        </section>
+
+        <div class="summary-grid" id="summaryGrid">
+            <div class="summary-card">
+                <div class="label">Total Loans</div>
+                <div class="value" id="summaryLoans">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Loaned Amount</div>
+                <div class="value" id="summaryAmount">PHP 0.00</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Total Scheduled Payment</div>
+                <div class="value" id="summaryScheduled">PHP 0.00</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Total Paid So Far</div>
+                <div class="value" id="summaryPaid">PHP 0.00</div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <section class="panel form-panel">
+                    <div class="section-title">
+                        <span class="icon-wrap"><i class="fas fa-pen-to-square"></i></span>
+                        <h2 id="formTitle">Add Loan</h2>
+                    </div>
+
+                    <form id="loanForm">
+                        <input type="hidden" id="loanId">
+
+                        <div class="mb-3">
+                            <label for="loanName" class="form-label">Loan Name</label>
+                            <input type="text" class="form-control" id="loanName" placeholder="Example: Motorcycle Loan" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="loanAmount" class="form-label">Loan Amount</label>
+                            <input type="number" class="form-control" id="loanAmount" min="0" step="0.01" placeholder="1000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="monthlyPayment" class="form-label">Monthly Payment</label>
+                            <input type="number" class="form-control" id="monthlyPayment" min="0" step="0.01" placeholder="100" required>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="termValue" class="form-label">Loan Term</label>
+                                <input type="number" class="form-control" id="termValue" min="1" step="1" placeholder="12" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="termUnit" class="form-label">Term Unit</label>
+                                <select class="form-select" id="termUnit">
+                                    <option value="month">Month</option>
+                                    <option value="year">Year</option>
+                                    <option value="week">Week</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="paymentMonth" class="form-label">Month of Payment</label>
+                            <input type="month" class="form-control" id="paymentMonth" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="paymentDay" class="form-label">Day of Payment Each Month</label>
+                            <input type="number" class="form-control" id="paymentDay" min="1" max="31" step="1" placeholder="15" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="paymentsMade" class="form-label">Paid Installments</label>
+                            <input type="number" class="form-control" id="paymentsMade" min="0" step="1" value="0" required>
+                            <div class="helper-text mt-2" id="paymentsHelper">Status will be shown as 0/0 until term is filled in.</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-accent" id="saveButton">
+                                <i class="fas fa-floppy-disk"></i> Save Loan
+                            </button>
+                            <button type="button" class="btn btn-soft" id="cancelEditButton">
+                                <i class="fas fa-rotate-left"></i> Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <div class="col-lg-8">
+                <section class="panel list-panel">
+                    <div class="list-header">
+                        <div class="section-title mb-0">
+                            <span class="icon-wrap"><i class="fas fa-list-check"></i></span>
+                            <h2>Saved Loans</h2>
+                        </div>
+                        <div class="action-bar">
+                            <button class="btn btn-soft" id="exportJsonButton" type="button">
+                                <i class="fas fa-file-export"></i> Export JSON
+                            </button>
+                            <button class="btn btn-soft" id="importJsonButton" type="button">
+                                <i class="fas fa-file-import"></i> Import JSON
+                            </button>
+                            <button class="btn btn-outline-danger" id="resetStorageButton" type="button">
+                                <i class="fas fa-trash"></i> Reset Storage
+                            </button>
+                            <input type="file" id="jsonFileInput" class="hidden-input" accept="application/json">
+                        </div>
+                    </div>
+
+                    <div class="helper-text mb-3">Use "Pay Loan" to add one paid installment. Edit lets you change any saved loan, including the paid count.</div>
+                    <div id="loanList" class="loan-list"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

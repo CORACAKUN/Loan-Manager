@@ -10,126 +10,265 @@
 </head>
 <body>
     <div class="page-shell">
-        <section class="hero">
-            <h1><i class="fas fa-wallet"></i> Loan Management</h1>
-            <p>Track personal loans, payment schedules, paid versus unpaid installments, and total outgoing payments. All data stays in your browser with localStorage, and you can export or import JSON at any time.</p>
-        </section>
+        <header class="app-header">
+            <div>
+                <h1><i class="fas fa-wallet"></i> Loan Management</h1>
+                <p>Track balances, due dates, payment history, paid installments, and browser-based JSON backups.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-accent" id="openLoanModalButton" type="button">
+                    <i class="fas fa-plus"></i> Add Loan
+                </button>
+                <button class="btn btn-soft" id="exportJsonButton" type="button">
+                    <i class="fas fa-file-export"></i> Export
+                </button>
+                <button class="btn btn-soft" id="importJsonButton" type="button">
+                    <i class="fas fa-file-import"></i> Import
+                </button>
+                <button class="btn btn-outline-danger" id="resetStorageButton" type="button">
+                    <i class="fas fa-trash"></i> Reset
+                </button>
+                <input type="file" id="jsonFileInput" class="hidden-input" accept="application/json">
+            </div>
+        </header>
 
-        <div class="summary-grid" id="summaryGrid">
+        <section class="summary-grid" id="summaryGrid">
             <div class="summary-card">
                 <div class="label">Total Loans</div>
                 <div class="value" id="summaryLoans">0</div>
             </div>
             <div class="summary-card">
-                <div class="label">Loaned Amount</div>
-                <div class="value" id="summaryAmount">PHP 0.00</div>
+                <div class="label">Remaining To Pay</div>
+                <div class="value" id="summaryRemaining">PHP 0.00</div>
             </div>
             <div class="summary-card">
-                <div class="label">Total Scheduled Payment</div>
-                <div class="value" id="summaryScheduled">PHP 0.00</div>
-            </div>
-            <div class="summary-card">
-                <div class="label">Total Paid So Far</div>
+                <div class="label">Paid So Far</div>
                 <div class="value" id="summaryPaid">PHP 0.00</div>
             </div>
-        </div>
+            <div class="summary-card">
+                <div class="label">Monthly Outgoing</div>
+                <div class="value" id="summaryMonthly">PHP 0.00</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Overdue</div>
+                <div class="value danger" id="summaryOverdue">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Due This Month</div>
+                <div class="value warning" id="summaryDueMonth">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Fully Paid</div>
+                <div class="value success" id="summaryCompleted">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Scheduled Total</div>
+                <div class="value" id="summaryScheduled">PHP 0.00</div>
+            </div>
+        </section>
 
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <section class="panel form-panel">
-                    <div class="section-title">
-                        <span class="icon-wrap"><i class="fas fa-pen-to-square"></i></span>
-                        <h2 id="formTitle">Add Loan</h2>
+        <section class="panel outlook-panel">
+            <div class="section-title">
+                <span class="icon-wrap"><i class="fas fa-chart-column"></i></span>
+                <h2>Payment Outlook</h2>
+            </div>
+            <div id="paymentOutlook" class="outlook-grid"></div>
+        </section>
+
+        <main class="workspace-grid">
+            <section class="panel list-panel">
+                <div class="list-header">
+                    <div class="section-title mb-0">
+                        <span class="icon-wrap"><i class="fas fa-list-check"></i></span>
+                        <h2>Saved Loans</h2>
                     </div>
+                    <div class="view-toggle" role="group" aria-label="Display mode">
+                        <button class="toggle-btn" id="cardViewButton" type="button" data-view="cards">
+                            <i class="fas fa-grip"></i> Cards
+                        </button>
+                        <button class="toggle-btn active" id="tableViewButton" type="button" data-view="table">
+                            <i class="fas fa-table"></i> Table
+                        </button>
+                    </div>
+                </div>
 
-                    <form id="loanForm">
-                        <input type="hidden" id="loanId">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input type="search" id="searchInput" placeholder="Search loans">
+                    </div>
+                    <select class="form-select" id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="due">Due This Month</option>
+                        <option value="overdue">Overdue</option>
+                        <option value="completed">Fully Paid</option>
+                    </select>
+                    <select class="form-select" id="sortSelect">
+                        <option value="nextDue">Sort: Next Due</option>
+                        <option value="balanceDesc">Sort: Highest Remaining</option>
+                        <option value="progressDesc">Sort: Most Progress</option>
+                        <option value="newest">Sort: Newest</option>
+                        <option value="nameAsc">Sort: Name</option>
+                    </select>
+                </div>
 
-                        <div class="mb-3">
-                            <label for="loanName" class="form-label">Loan Name</label>
-                            <input type="text" class="form-control" id="loanName" placeholder="Example: Motorcycle Loan" required>
-                        </div>
+                <div class="helper-row">
+                    <span id="resultCount">0 loans shown</span>
+                    <span>Use pay to record a dated payment with amount and notes.</span>
+                </div>
 
-                        <div class="mb-3">
-                            <label for="loanAmount" class="form-label">Loan Amount</label>
-                            <input type="number" class="form-control" id="loanAmount" min="0" step="0.01" placeholder="1000" required>
-                        </div>
+                <div id="loanList" class="loan-list"></div>
+            </section>
+        </main>
+    </div>
 
-                        <div class="mb-3">
-                            <label for="monthlyPayment" class="form-label">Monthly Payment</label>
-                            <input type="number" class="form-control" id="monthlyPayment" min="0" step="0.01" placeholder="100" required>
-                        </div>
-
-                        <div class="row g-3 mb-3">
-                            <div class="col-sm-6">
-                                <label for="termValue" class="form-label">Loan Term</label>
-                                <input type="number" class="form-control" id="termValue" min="1" step="1" placeholder="12" required>
-                            </div>
-                            <div class="col-sm-6">
-                                <label for="termUnit" class="form-label">Term Unit</label>
-                                <select class="form-select" id="termUnit">
-                                    <option value="month">Month</option>
-                                    <option value="year">Year</option>
-                                    <option value="week">Week</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="paymentMonth" class="form-label">Month of Payment</label>
-                            <input type="month" class="form-control" id="paymentMonth" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="paymentDay" class="form-label">Day of Payment Each Month</label>
-                            <input type="number" class="form-control" id="paymentDay" min="1" max="31" step="1" placeholder="15" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="paymentsMade" class="form-label">Paid Installments</label>
-                            <input type="number" class="form-control" id="paymentsMade" min="0" step="1" value="0" required>
-                            <div class="helper-text mt-2" id="paymentsHelper">Status will be shown as 0/0 until term is filled in.</div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-accent" id="saveButton">
-                                <i class="fas fa-floppy-disk"></i> Save Loan
-                            </button>
-                            <button type="button" class="btn btn-soft" id="cancelEditButton">
-                                <i class="fas fa-rotate-left"></i> Clear Form
-                            </button>
-                        </div>
-                    </form>
-                </section>
+    <div class="modal-layer" id="loanModal" aria-hidden="true">
+        <div class="modal-panel loan-modal-panel" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">Loan Record</div>
+                    <h2 id="formTitle">Add Loan</h2>
+                </div>
+                <button class="icon-button" id="closeLoanModal" type="button" aria-label="Close loan form">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
 
-            <div class="col-lg-8">
-                <section class="panel list-panel">
-                    <div class="list-header">
-                        <div class="section-title mb-0">
-                            <span class="icon-wrap"><i class="fas fa-list-check"></i></span>
-                            <h2>Saved Loans</h2>
-                        </div>
-                        <div class="action-bar">
-                            <button class="btn btn-soft" id="exportJsonButton" type="button">
-                                <i class="fas fa-file-export"></i> Export JSON
-                            </button>
-                            <button class="btn btn-soft" id="importJsonButton" type="button">
-                                <i class="fas fa-file-import"></i> Import JSON
-                            </button>
-                            <button class="btn btn-outline-danger" id="resetStorageButton" type="button">
-                                <i class="fas fa-trash"></i> Reset Storage
-                            </button>
-                            <input type="file" id="jsonFileInput" class="hidden-input" accept="application/json">
-                        </div>
-                    </div>
+            <form id="loanForm">
+                <input type="hidden" id="loanId">
 
-                    <div class="helper-text mb-3">Use "Pay Loan" to add one paid installment. Edit lets you change any saved loan, including the paid count.</div>
-                    <div id="loanList" class="loan-list"></div>
-                </section>
-            </div>
+                <div class="mb-3">
+                    <label for="loanName" class="form-label">Loan Name</label>
+                    <input type="text" class="form-control" id="loanName" placeholder="Example: Motorcycle Loan" required>
+                </div>
+
+                <div class="field-grid">
+                    <div class="mb-3">
+                        <label for="loanAmount" class="form-label">Loan Amount</label>
+                        <input type="number" class="form-control" id="loanAmount" min="0" step="0.01" placeholder="1000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="monthlyPayment" class="form-label">Payment Amount</label>
+                        <input type="number" class="form-control" id="monthlyPayment" min="0" step="0.01" placeholder="100" required>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="mb-3">
+                        <label for="interestRate" class="form-label">Monthly Interest %</label>
+                        <input type="number" class="form-control" id="interestRate" min="0" step="0.01" placeholder="0">
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentFrequency" class="form-label">Frequency</label>
+                        <select class="form-select" id="paymentFrequency">
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="mb-3">
+                        <label for="termValue" class="form-label">Loan Term</label>
+                        <input type="number" class="form-control" id="termValue" min="1" step="1" placeholder="12" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="termUnit" class="form-label">Term Unit</label>
+                        <select class="form-select" id="termUnit">
+                            <option value="month">Month</option>
+                            <option value="year">Year</option>
+                            <option value="week">Week</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+                    <div class="mb-3">
+                        <label for="paymentMonth" class="form-label">Start Month</label>
+                        <input type="month" class="form-control" id="paymentMonth" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentDay" class="form-label">Due Day</label>
+                        <input type="number" class="form-control" id="paymentDay" min="1" max="31" step="1" placeholder="15" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="paymentsMade" class="form-label">Paid Installments</label>
+                    <input type="number" class="form-control" id="paymentsMade" min="0" step="1" value="0" required>
+                    <div class="helper-text mt-2" id="paymentsHelper">Status will be shown as 0/0 until term is filled in.</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-soft" id="cancelEditButton">
+                        <i class="fas fa-rotate-left"></i> Clear
+                    </button>
+                    <button type="submit" class="btn btn-accent" id="saveButton">
+                        <i class="fas fa-floppy-disk"></i> Save Loan
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
+
+    <div class="modal-layer" id="loanViewModal" aria-hidden="true">
+        <div class="modal-panel loan-view-panel" role="dialog" aria-modal="true" aria-labelledby="loanViewTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">Loan Details</div>
+                    <h2 id="loanViewTitle">Loan</h2>
+                </div>
+                <button class="icon-button" id="closeLoanViewModal" type="button" aria-label="Close loan details">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div id="loanViewContent"></div>
+        </div>
+    </div>
+
+    <div class="modal-layer" id="paymentModal" aria-hidden="true">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="eyebrow">Record Payment</div>
+                    <h2 id="paymentModalTitle">Payment</h2>
+                </div>
+                <button class="icon-button" id="closePaymentModal" type="button" aria-label="Close payment dialog">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <form id="paymentForm">
+                <input type="hidden" id="paymentLoanId">
+                <div class="field-grid">
+                    <div class="mb-3">
+                        <label for="paymentDate" class="form-label">Payment Date</label>
+                        <input type="date" class="form-control" id="paymentDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentAmount" class="form-label">Amount</label>
+                        <input type="number" class="form-control" id="paymentAmount" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="paymentMethod" class="form-label">Method</label>
+                    <input type="text" class="form-control" id="paymentMethod" placeholder="Cash, bank transfer, GCash">
+                </div>
+                <div class="mb-3">
+                    <label for="paymentNote" class="form-label">Note</label>
+                    <textarea class="form-control" id="paymentNote" rows="3" placeholder="Optional reference or reminder"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-soft" id="cancelPaymentButton">Cancel</button>
+                    <button type="submit" class="btn btn-accent">
+                        <i class="fas fa-check"></i> Save Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "885ee2e2-ee99-4916-9bca-fdd8737a0a23",
+    "loanName": "TrustLoan",
+    "loanAmount": 1000,
+    "monthlyPayment": 550,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 2,
+    "termUnit": "month",
+    "paymentMonth": "2026-05",
+    "paymentDay": 14,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "140633be-c529-4b19-8016-501b4b68c2e2",
+        "date": "2026-05-13",
+        "amount": 550,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:38:29.941Z"
+      },
+      {
+        "id": "f517b4df-eaff-4a19-9ec1-76d5e75bb035",
+        "date": "2026-06-13",
+        "amount": 550,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:38:29.941Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:38:29.941Z",
+    "updatedAt": "2026-06-07T04:49:11.730Z"
+  },
+  {
+    "id": "81ee6f81-4873-4389-a493-c883c456c055",
+    "loanName": "TrustLoan",
+    "loanAmount": 500,
+    "monthlyPayment": 275,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 2,
+    "termUnit": "month",
+    "paymentMonth": "2026-05",
+    "paymentDay": 13,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "477c1305-a006-4d70-bda3-d12b29effcb9",
+        "date": "2026-05-12",
+        "amount": 275,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:41:05.228Z"
+      },
+      {
+        "id": "575c11dd-9eb5-4b6e-a94f-ca84c95b7642",
+        "date": "2026-06-12",
+        "amount": 275,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:41:05.228Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:41:05.228Z",
+    "updatedAt": "2026-08-07T05:59:28.141Z"
+  },
+  {
+    "id": "bf56b655-3dc4-4af7-aa18-e9f6b141112c",
+    "loanName": "TrustLoan",
+    "loanAmount": 1500,
+    "monthlyPayment": 825,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 2,
+    "termUnit": "month",
+    "paymentMonth": "2026-06",
+    "paymentDay": 4,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "51aa9cf8-b5a8-46de-86e0-d3f9507c52cf",
+        "date": "2026-06-03",
+        "amount": 825,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:42:03.323Z"
+      },
+      {
+        "id": "9674f9f1-e579-4c1f-9925-d3991bab07de",
+        "date": "2026-07-03",
+        "amount": 825,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:42:03.323Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:42:03.323Z",
+    "updatedAt": "2026-05-22T14:46:15.479Z"
+  },
+  {
+    "id": "a10cfed5-fbd8-4f6b-80cd-aee3c2790ed4",
+    "loanName": "TrustLoan",
+    "loanAmount": 2500,
+    "monthlyPayment": 1375,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 2,
+    "termUnit": "month",
+    "paymentMonth": "2026-06",
+    "paymentDay": 2,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "390426ed-67a9-4594-b360-398cc2cc7e9e",
+        "date": "2026-06-01",
+        "amount": 1375,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:43:39.227Z"
+      },
+      {
+        "id": "319850e4-f241-4e26-9ed5-2624adb924a9",
+        "date": "2026-07-01",
+        "amount": 1375,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:43:39.227Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:43:39.227Z",
+    "updatedAt": "2026-05-22T14:46:11.526Z"
+  },
+  {
+    "id": "7937c5d8-13a4-45f3-9302-e4d623b149f0",
+    "loanName": "SLoan",
+    "loanAmount": 12400,
+    "monthlyPayment": 1671.99,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 12,
+    "termUnit": "month",
+    "paymentMonth": "2026-01",
+    "paymentDay": 26,
+    "paymentsMade": 6,
+    "payments": [
+      {
+        "id": "e3b11934-2171-444d-8c6c-e3cf9d31a34b",
+        "date": "2026-01-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      },
+      {
+        "id": "c8a9e34e-419b-4ae7-af73-09d2e17665c5",
+        "date": "2026-02-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      },
+      {
+        "id": "233e4a2d-91d8-49bb-9808-c0a36bab3ccc",
+        "date": "2026-03-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      },
+      {
+        "id": "8df31025-6e20-4654-9def-ecd6dbda5625",
+        "date": "2026-04-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      },
+      {
+        "id": "c51e8474-8dc7-4bb1-b9fd-94328d81adcd",
+        "date": "2026-05-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      },
+      {
+        "id": "9fd115ba-022e-4f8e-959a-e83f91410505",
+        "date": "2026-06-25",
+        "amount": 1671.99,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:47:43.250Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:47:43.250Z",
+    "updatedAt": "2026-08-07T05:59:18.533Z"
+  },
+  {
+    "id": "fb364f20-e83b-4df2-9b92-2e2cd1110862",
+    "loanName": "SLoan",
+    "loanAmount": 6800,
+    "monthlyPayment": 903.26,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 12,
+    "termUnit": "month",
+    "paymentMonth": "2026-04",
+    "paymentDay": 25,
+    "paymentsMade": 3,
+    "payments": [
+      {
+        "id": "b0da5255-55ff-4d9f-8d06-6c4bf45a7fba",
+        "date": "2026-05-24",
+        "amount": 903.3,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:49:58.874Z"
+      },
+      {
+        "id": "a9869a4f-47c9-456d-9eb6-d569a3d53177",
+        "date": "2026-06-24",
+        "amount": 903.3,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:49:58.874Z"
+      },
+      {
+        "id": "89bd7e1e-f411-477f-ac86-da3afd3e6890",
+        "date": "2026-07-25",
+        "amount": 903.26,
+        "method": "gcash",
+        "note": "",
+        "createdAt": "2026-08-07T07:58:47.696Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:49:58.874Z",
+    "updatedAt": "2026-08-07T07:58:47.696Z"
+  },
+  {
+    "id": "0b9dc4b6-73a7-4902-b013-5da11512feac",
+    "loanName": "PayLater",
+    "loanAmount": 7149,
+    "monthlyPayment": 882.38,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 12,
+    "termUnit": "month",
+    "paymentMonth": "2026-01",
+    "paymentDay": 26,
+    "paymentsMade": 6,
+    "payments": [
+      {
+        "id": "fbdafba6-15c8-4947-b661-e08e125d4bac",
+        "date": "2026-01-25",
+        "amount": 882.38,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:56:07.384Z"
+      },
+      {
+        "id": "ab028010-6347-499e-85aa-2fba252763e3",
+        "date": "2026-02-25",
+        "amount": 882.38,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:56:07.384Z"
+      },
+      {
+        "id": "9c2957d8-6f60-4378-b405-e206f260a0e1",
+        "date": "2026-03-25",
+        "amount": 882.38,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:56:07.384Z"
+      },
+      {
+        "id": "3b649a41-6060-4a21-89fc-d25876df3f73",
+        "date": "2026-04-25",
+        "amount": 882.38,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:56:07.384Z"
+      },
+      {
+        "id": "7cf2b54d-d3a6-4254-a35c-015fb3c102c2",
+        "date": "2026-05-25",
+        "amount": 882.38,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-15T16:56:07.384Z"
+      },
+      {
+        "id": "754d7d84-c5d5-4708-aed8-28769cb078cb",
+        "date": "2026-06-26",
+        "amount": 882.38,
+        "method": "gcash",
+        "note": "",
+        "createdAt": "2026-08-07T06:51:49.989Z"
+      }
+    ],
+    "createdAt": "2026-05-15T16:56:07.384Z",
+    "updatedAt": "2026-08-07T06:51:49.989Z"
+  },
+  {
+    "id": "61291650-c887-45df-b97f-6c26a04d83d9",
+    "loanName": "TrustLoan",
+    "loanAmount": 7500,
+    "monthlyPayment": 2875,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 3,
+    "termUnit": "month",
+    "paymentMonth": "2026-05",
+    "paymentDay": 19,
+    "paymentsMade": 3,
+    "payments": [
+      {
+        "id": "96fae59d-d736-4607-87c4-6b4a5c30af70",
+        "date": "2026-05-18",
+        "amount": 2875,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-22T14:48:05.894Z"
+      },
+      {
+        "id": "2e95bd3b-b53b-4643-a89a-29347d10572b",
+        "date": "2026-06-18",
+        "amount": 2875,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-22T14:48:05.894Z"
+      },
+      {
+        "id": "cf6cf495-9393-4577-82ff-2780ba2fa216",
+        "date": "2026-07-18",
+        "amount": 2875,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-05-22T14:48:05.894Z"
+      }
+    ],
+    "createdAt": "2026-05-22T14:48:05.894Z",
+    "updatedAt": "2026-08-07T06:01:10.109Z"
+  },
+  {
+    "id": "392c2a62-042b-42c9-9b02-e2cedce6ef93",
+    "loanName": "TrustLoan",
+    "loanAmount": 2650,
+    "monthlyPayment": 1457.5,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 2,
+    "termUnit": "month",
+    "paymentMonth": "2026-06",
+    "paymentDay": 25,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "ede0fe92-a507-400a-9564-721d368d5075",
+        "date": "2026-06-24",
+        "amount": 1457.5,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-06-03T08:53:38.917Z"
+      },
+      {
+        "id": "b86cc8f6-3263-49a2-acf8-482d1f374c1d",
+        "date": "2026-07-24",
+        "amount": 1457.5,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-06-03T08:53:38.917Z"
+      }
+    ],
+    "createdAt": "2026-06-03T08:53:38.917Z",
+    "updatedAt": "2026-08-07T06:01:15.061Z"
+  },
+  {
+    "id": "0cd9423f-699e-46e1-9e1b-e850f230f19b",
+    "loanName": "SLoan",
+    "loanAmount": 15000,
+    "monthlyPayment": 1812.49,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 12,
+    "termUnit": "month",
+    "paymentMonth": "2026-07",
+    "paymentDay": 2,
+    "paymentsMade": 1,
+    "payments": [
+      {
+        "id": "f2f0a74b-b471-4a68-9368-e6a966963bc6",
+        "date": "2026-08-02",
+        "amount": 1812.49,
+        "method": "gcash",
+        "note": "",
+        "createdAt": "2026-08-07T07:57:29.376Z"
+      }
+    ],
+    "createdAt": "2026-08-07T06:55:56.052Z",
+    "updatedAt": "2026-08-07T07:57:29.376Z"
+  },
+  {
+    "id": "be60110c-470c-46f0-91a7-c8d6f586da5c",
+    "loanName": "TrustLoan",
+    "loanAmount": 14100,
+    "monthlyPayment": 1880,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 1,
+    "termUnit": "year",
+    "paymentMonth": "2026-07",
+    "paymentDay": 19,
+    "paymentsMade": 2,
+    "payments": [
+      {
+        "id": "14671749-4452-4c0c-98cc-08a11d570e43",
+        "date": "2026-07-19",
+        "amount": 1880,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-08-07T07:50:51.970Z"
+      },
+      {
+        "id": "46d94921-9984-4694-80ed-cbcf629a2735",
+        "date": "2026-08-19",
+        "amount": 1880,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-08-07T07:50:51.970Z"
+      }
+    ],
+    "createdAt": "2026-08-07T07:50:51.970Z",
+    "updatedAt": "2026-08-07T07:50:51.970Z"
+  },
+  {
+    "id": "b933bff0-72a8-41e8-89c0-7578c66cfc3e",
+    "loanName": "TrustLoan",
+    "loanAmount": 7700,
+    "monthlyPayment": 1668.33,
+    "interestRate": 0,
+    "paymentFrequency": "monthly",
+    "termValue": 1,
+    "termUnit": "year",
+    "paymentMonth": "2026-08",
+    "paymentDay": 5,
+    "paymentsMade": 1,
+    "payments": [
+      {
+        "id": "8bf5d768-50f8-4333-aa23-67e5e5fe9ca9",
+        "date": "2026-08-05",
+        "amount": 1668.33,
+        "method": "Legacy",
+        "note": "Migrated from paid installment count",
+        "createdAt": "2026-08-07T07:53:08.298Z"
+      }
+    ],
+    "createdAt": "2026-08-07T07:53:08.298Z",
+    "updatedAt": "2026-08-07T07:53:08.298Z"
+  }
+]
